@@ -11,11 +11,27 @@ LD_LIBRARY_PATH=/sledge/runtime/bin sledgert spec.json
 ```
 
 
-SLEDGE_NWORKERS - Soft cap on the number of worker threads. Configurable between 1 and 1 less than the total number of online processors as measured by 
-`sysconf(_SC_NPROCESSORS_ONLN)`
+SLEDGE_NWORKERS - Soft cap on the number of worker threads. 
+Configurable between 1 and 1 less than the total number of online processors as measured by `sysconf(_SC_NPROCESSORS_ONLN)`
+Default is 1 less than the total number of online processors as measured by `sysconf(_SC_NPROCESSORS_ONLN)`
 
 Example
 
 ```sh
 SLEDGE_NWORKERS=1 sledgert spec.json
+```
+
+SLEDGE_SCHEDULER - Selects the desired scheduler policy. 
+Valid entries include EDF and FIFO.
+Default is FIFO
+
+```sh
+SLEDGE_SCHEDULER=EDF sledgert spec.json
+```
+
+SLEDGE_SANDBOX_PERF_LOG - Path to a file to dump sandbox-level performance
+Default is NULL, which disables logging
+
+```sh
+SLEDGE_SANDBOX_PERF_LOG=log.csv sledgert spec.json
 ```
